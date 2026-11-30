@@ -1,4 +1,4 @@
-// City landing pages: /bridal-makeup-artist-rishikesh and /bridal-makeup-artist-dehradun.
+// City landing pages: /bridal-makeup-artist-<city> for Rishikesh, Dehradun, Haridwar and Mussoorie.
 // Each page has its own text, brides, FAQs and map so Google sees two genuinely different pages.
 // `scenes`: photos of the city itself from Wikimedia Commons. Keep the credit + licence: CC BY-SA requires attribution.
 
@@ -72,6 +72,74 @@ export const CITIES = [
       ['How early should I book a bridal makeup artist in Dehradun?', 'For wedding-season dates (October to February) book 2–4 months ahead. Message me your date on WhatsApp to check availability.'],
     ],
     related: ['pre-wedding-shoot-locations-in-dehradun-and-mussoorie', 'makeup-in-the-mountains-a-winter-wedding', 'when-the-lehenga-was-the-wrong-colour'],
+  },
+  {
+    slug: 'haridwar',
+    city: 'Haridwar',
+    path: '/bridal-makeup-artist-haridwar',
+    title: 'Bridal Makeup Artist in Haridwar | BlushWithAjita',
+    description: 'Bridal makeup artist in Haridwar: HD and airbrush bridal makeup from ₹15,000 for traditional, ghat-side and banquet weddings. Home and venue service. Book Ajita on WhatsApp.',
+    hero: 'bride-rani-closeup.jpg',
+    heroSub: 'Traditional family weddings, early muhurats and banquet celebrations across Haridwar, Kankhal and BHEL. Classic bridal glam that photographs beautifully.',
+    mapQuery: 'Haridwar, Uttarakhand',
+    intro: [
+      'Haridwar weddings are rooted in tradition: big joint families, rituals that start before sunrise, and a bride who wants to look every bit the classic dulhan. I travel from Rishikesh, just down the road, to homes in Kankhal and Jwalapur, banquet halls along the Delhi–Haridwar highway and hotels near Har Ki Pauri.',
+      'Traditional looks need a careful hand. Heavy jewellery, a full red or maroon lehenga and sindoor all need makeup that holds its own without looking heavy. I build a long-wear HD or airbrush base, defined eyes and a classic lip that lasts from the first phera to the vidaai, and I plan the start time around your muhurat so nothing feels rushed.',
+    ],
+    areasTitle: 'Areas I cover in and around Haridwar',
+    areas: ['Har Ki Pauri', 'Kankhal', 'Jwalapur', 'BHEL & Ranipur', 'Shivalik Nagar', 'Bahadrabad', 'Delhi–Haridwar highway venues', 'Roorkee', 'Raiwala', 'Rishikesh'],
+    why: [
+      ['🪔', 'Traditional bridal looks', 'Classic dulhan glam with defined eyes, a bold lip and makeup that balances heavy jewellery.'],
+      ['⏰', 'Early muhurat ready', 'Planned around your muhurat, so you are ready and relaxed before the first ritual.'],
+      ['👨‍👩‍👧', 'Bride & family makeup', 'Makeup for the bride, mother, sisters and relatives, all from one trusted artist.'],
+    ],
+    gallery: ['bride-rani-closeup.jpg', 'lookup4.jpg', 'picture16.jpg', 'looks.jpg', 'picture7.jpg', 'picture8.jpg', 'bride-red-velvet-3.jpg', 'lookup2.jpg'],
+    scenes: [
+      { src: 'haridwar-ganga-aarti.jpg', alt: 'Evening Ganga aarti with fire lamps at Har Ki Pauri, Haridwar', caption: 'Ganga aarti, Har Ki Pauri', credit: 'Ramesh Lalwani', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', source: 'https://commons.wikimedia.org/wiki/File:Aarti_at_Har_ki_Pauri_on_Explore.jpg' },
+    ],
+    faqs: [
+      ['How much does bridal makeup cost in Haridwar?', 'Basic bridal makeup starts at ₹15,000, HD bridal makeup is ₹18,000 and airbrush bridal makeup is ₹21,000. Engagement makeup starts at ₹9,000 and party and family makeup from ₹2,500. Travel within Haridwar is quoted on WhatsApp.'],
+      ['Do you come to our home or venue in Haridwar?', 'Yes. I come to your home, hotel, dharamshala or banquet hall anywhere in Haridwar, Kankhal, Jwalapur, BHEL and Roorkee, with a full professional kit.'],
+      ['Can you do makeup for a very early muhurat?', 'Yes. Share your muhurat time and I will plan the start so you are ready before the first ritual, without a rush.'],
+      ['Do you do traditional and heavy bridal looks?', 'Yes. I do both classic traditional bridal looks and softer modern looks. We finalise the look at a trial, matched to your outfit and jewellery.'],
+      ['Do you also do makeup for family members?', 'Yes. Party and family makeup starts at ₹2,500 per person, for the mother, sisters and relatives on the wedding day or for other functions.'],
+      ['How early should I book?', 'For wedding-season dates (October to February) book 2–4 months ahead. Message your date on WhatsApp to check availability.'],
+    ],
+    related: ['bridal-makeup-price-in-rishikesh-and-dehradun', 'hd-vs-airbrush-bridal-makeup', 'the-mother-of-the-bride'],
+  },
+  {
+    slug: 'mussoorie',
+    city: 'Mussoorie',
+    path: '/bridal-makeup-artist-mussoorie',
+    title: 'Bridal Makeup Artist in Mussoorie | BlushWithAjita',
+    description: 'Bridal makeup artist in Mussoorie: HD and airbrush bridal makeup from ₹15,000 for hill-resort and destination weddings in Mussoorie, Landour and Dhanaulti. Book Ajita on WhatsApp.',
+    hero: 'picture19.jpg',
+    heroSub: 'Destination weddings at hill resorts, misty mornings and chilly evenings on the terrace. Bridal makeup made for the mountains.',
+    mapQuery: 'Mussoorie, Uttarakhand',
+    intro: [
+      'Mussoorie is one of the most romantic places in Uttarakhand to get married, and one of the trickiest for makeup. Cold air dries the skin, fog and mist roll in without warning, and ceremonies often move between heated halls and open terraces. I travel up from Dehradun and Rishikesh to resorts and homes across Mussoorie, Landour, Kempty Road and Dhanaulti.',
+      'For mountain weddings I focus on deep hydration before the base, so makeup stays smooth and dewy rather than dry or patchy in the cold. HD and airbrush products are chosen to hold up through temperature changes and long photo sessions outdoors, and I stay on for touch-ups between functions when you need me.',
+    ],
+    areasTitle: 'Areas I cover in and around Mussoorie',
+    areas: ['Mall Road', 'Landour', 'Library Chowk', 'Kempty Road', 'Camel’s Back Road', 'Barlowganj', 'Kimadi Road', 'Dhanaulti', 'Kanatal', 'Dehradun'],
+    why: [
+      ['🏔️', 'Made for the mountains', 'Hydration-first prep and long-wear products that stay fresh in cold, dry hill air.'],
+      ['🌫️', 'Indoor-outdoor ready', 'Looks that work under resort lighting and on misty terraces for your outdoor photos.'],
+      ['🚗', 'I come to the resort', 'Full kit and team travel up to your resort or home, with travel quoted upfront.'],
+    ],
+    gallery: ['picture19.jpg', 'lookbook2.jpg', 'picture6.jpg', 'bride-red-velvet-1.jpg', 'reception-lilac-1.jpg', 'picture11.jpg', 'picture15.jpg', 'picture14.jpg'],
+    scenes: [
+      { src: 'mussoorie-himalaya-view.jpg', alt: 'Snow-capped Himalayan peaks seen from Gun Hill, Mussoorie', caption: 'The Himalaya from Gun Hill', credit: 'Harshanh', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', source: 'https://commons.wikimedia.org/wiki/File:View_from_Gun_hill,_Mussoorie_03.JPG' },
+    ],
+    faqs: [
+      ['How much does bridal makeup cost in Mussoorie?', 'Basic bridal makeup starts at ₹15,000, HD bridal makeup is ₹18,000 and airbrush bridal makeup is ₹21,000. Engagement makeup starts at ₹9,000. Travel to Mussoorie, Landour and Dhanaulti is quoted on WhatsApp.'],
+      ['Do you travel to resorts in Mussoorie and Dhanaulti?', 'Yes. I come to your resort, hotel or home anywhere in Mussoorie, Landour, Kempty Road, Dhanaulti and Kanatal with a full professional kit.'],
+      ['Will my makeup last in the cold and mist?', 'Yes. I start with deep hydration so the base does not dry out, then use long-wear HD or airbrush products. HD lasts around 8–10 hours and airbrush 12+ hours.'],
+      ['Can you stay for touch-ups between functions?', 'Yes. Touch-ups and makeup for multiple functions on the same day can be added. Tell me your schedule on WhatsApp and I will plan it.'],
+      ['Do you do pre-wedding shoot makeup in Mussoorie?', 'Yes. I do on-location makeup for pre-wedding shoots across Mussoorie and Landour, including look changes between outfits.'],
+      ['How early should I book a Mussoorie wedding?', 'Destination-wedding dates fill up early, so book 2–4 months ahead. Message your date on WhatsApp to check availability.'],
+    ],
+    related: ['pre-wedding-shoot-locations-in-dehradun-and-mussoorie', 'makeup-in-the-mountains-a-winter-wedding', 'hd-vs-airbrush-bridal-makeup'],
   },
 ];
 

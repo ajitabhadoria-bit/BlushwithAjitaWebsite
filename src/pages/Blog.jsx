@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
-import { img } from '../data/site.js';
+import { img, srcSet } from '../data/site.js';
 import { POSTS, blogPath, readMins } from '../data/blog.js';
 import { PageHero } from '../components/ui.jsx';
 
 export function PostCard({ post }) {
   return (
     <Link to={blogPath(post.slug)} className="post-card">
-      <img src={img(post.image)} alt={post.title} loading="lazy" />
+      <img src={img(post.image)} srcSet={srcSet(post.image)} sizes="(max-width: 760px) 100vw, 33vw" alt={post.title} loading="lazy" />
       <div>
         <p className="post-meta">{post.tags[0]} · {readMins(post)} min read</p>
         <h3>{post.title}</h3>

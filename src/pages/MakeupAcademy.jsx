@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { img, SITE, COURSES, ACADEMY_GALLERY } from '../data/site.js';
+import { img, srcSet, SITE, COURSES, ACADEMY_GALLERY } from '../data/site.js';
 import { PageHero, SectionHead, WaButton, Gallery, CtaBand, inr } from '../components/ui.jsx';
 
 export default function MakeupAcademy() {
@@ -28,7 +28,7 @@ export default function MakeupAcademy() {
 
       <section className="section section-cream">
         <div className="wrap split">
-          <div className="split-media"><img src={img('picture4.jpg')} alt="Ajita Bhadoria demonstrating eye makeup on a model during a makeup class" loading="lazy" /></div>
+          <div className="split-media"><img src={img('picture4.jpg')} srcSet={srcSet('picture4.jpg')} sizes="(max-width: 900px) 100vw, 50vw" alt="Ajita Bhadoria demonstrating eye makeup on a model during a makeup class" loading="lazy" /></div>
           <div>
             <p className="eyebrow">Our Teaching Philosophy</p>
             <h2 className="h2">We believe in <em className="nowrap">learning by doing</em></h2>

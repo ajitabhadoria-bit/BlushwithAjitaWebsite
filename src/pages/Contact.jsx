@@ -12,7 +12,7 @@ function CopyButton({ value }) {
   );
 }
 
-const CITY_PAGES = { Rishikesh: '/bridal-makeup-artist-rishikesh', Dehradun: '/bridal-makeup-artist-dehradun' };
+const CITY_PAGES = { Rishikesh: '/bridal-makeup-artist-rishikesh', Dehradun: '/bridal-makeup-artist-dehradun', Haridwar: '/bridal-makeup-artist-haridwar', Mussoorie: '/bridal-makeup-artist-mussoorie' };
 
 export default function Contact() {
   const cards = [

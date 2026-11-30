@@ -39,4 +39,4 @@ Upload the **`dist/`** folder to any static host (Netlify, Vercel, Cloudflare Pa
 After going live: add the site in **Google Search Console**, submit `https://www.blushwithajita.com/sitemap.xml`, and update your **Google Business Profile** address to Rishikesh.
 
 ## Images
-New photos go in `public/images/`; then run `node scripts/optimize-images.js` to shrink them.
+New photos go in `public/images/`; then run `node scripts/optimize-images.js` to shrink them and `node scripts/make-webp.js` to make the fast phone-size WebP copies (commit the new files in `public/images/w/`).

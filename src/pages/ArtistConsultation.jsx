@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { img } from '../data/site.js';
+import { img, srcSet } from '../data/site.js';
 import { PageHero, SectionHead, WaButton, WhatsAppForm, CtaBand } from '../components/ui.jsx';
 
 const SERVICES = [
@@ -62,7 +62,7 @@ export default function ArtistConsultation() {
 
       <section className="section section-cream">
         <div className="wrap split">
-          <div className="split-media"><img src={img('about.jpg')} alt="Ajita Bhadoria doing a bride’s makeup" loading="lazy" /></div>
+          <div className="split-media"><img src={img('about.jpg')} srcSet={srcSet('about.jpg')} sizes="(max-width: 900px) 100vw, 50vw" alt="Ajita Bhadoria doing a bride’s makeup" loading="lazy" /></div>
           <div>
             <p className="eyebrow">Who It’s For</p>
             <h2 className="h2">From the makeup chair <em>to a full calendar</em></h2>

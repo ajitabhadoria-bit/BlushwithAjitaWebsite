@@ -28,6 +28,12 @@ export const waLink = (text = "Hello, I'm interested in your makeup services!") 
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const img = (name) => `/images/${name}`;
+// Responsive sources: small WebP copies for phones (made by scripts/make-webp.js), full JPEG for big screens.
+export const srcSet = (name) => {
+  if (!/\.jpe?g$/i.test(name)) return undefined;
+  const base = name.replace(/\.jpe?g$/i, '');
+  return `/images/w/${base}-480.webp 480w, /images/w/${base}-800.webp 800w, /images/${name} 1400w`;
+};
 
 // Descriptive alt text for every photo (used by galleries, page heroes and blog covers).
 export const ALT = {
@@ -87,6 +93,8 @@ export const ALT = {
   'picture21.jpg': 'Evening party look in a black outfit',
   'reception-lilac-1.jpg': 'Reception look in a lilac ruffle gown with high bun and diamond necklace',
   'reception-lilac-full.jpg': 'Full-length reception look in a lilac sequin gown',
+  'haridwar-ganga-aarti.jpg': 'Evening Ganga aarti with fire lamps at Har Ki Pauri, Haridwar',
+  'mussoorie-himalaya-view.jpg': 'Snow-capped Himalayan peaks seen from Gun Hill, Mussoorie',
   'bride-ivory-lehenga.jpg': 'Smiling bride in an ivory lehenga with red dupatta, kaleere and soft natural bridal makeup by BlushWithAjita',
   'bride-prep-purple-anarkali.jpg': 'Ajita Bhadoria prepping a bride’s skin before makeup, bride in a purple sequin anarkali',
 };

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { img, SITE, COURSES, PACKAGES } from '../data/site.js';
+import { img, srcSet, SITE, COURSES, PACKAGES } from '../data/site.js';
 import { PageHero, SectionHead, WaButton, MiniCourse, MiniPackage } from '../components/ui.jsx';
 
 export default function About() {
@@ -13,7 +13,7 @@ export default function About() {
       <section className="section">
         <div className="wrap split">
           <div className="split-media">
-            <img src={img('about.jpg')} alt="Ajita Bhadoria, makeup artist and founder of BlushWithAjita" loading="lazy" />
+            <img src={img('about.jpg')} srcSet={srcSet('about.jpg')} sizes="(max-width: 900px) 100vw, 50vw" alt="Ajita Bhadoria, makeup artist and founder of BlushWithAjita" loading="lazy" />
             <div className="since-badge"><strong>4+</strong><span>Years Experience</span></div>
           </div>
           <div>

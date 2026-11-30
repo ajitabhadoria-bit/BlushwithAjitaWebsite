@@ -586,3 +586,6 @@ h4 { font-size: 1.05rem; }
   .course-lists { grid-template-columns: 1fr; }
   .masonry.is-uniform { grid-template-columns: 1fr 1fr; }
 }
+
+/* A single scenery photo sits centred instead of leaving an empty column */
+.scenes:has(> .scene:only-child) { grid-template-columns: 1fr; max-width: 680px; }

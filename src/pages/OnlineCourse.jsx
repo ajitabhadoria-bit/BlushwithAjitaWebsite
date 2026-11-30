@@ -1,4 +1,4 @@
-import { img, altFor, ONLINE } from '../data/site.js';
+import { img, srcSet, altFor, ONLINE } from '../data/site.js';
 import { PageHero, SectionHead, WaButton } from '../components/ui.jsx';
 
 export default function OnlineCourse() {
@@ -23,7 +23,7 @@ export default function OnlineCourse() {
             </ul>
           </div>
           <div className="split-media">
-            <img src={img('makeup-artist-at-work.jpg')} alt={altFor('makeup-artist-at-work.jpg')} loading="lazy" />
+            <img src={img('makeup-artist-at-work.jpg')} srcSet={srcSet('makeup-artist-at-work.jpg')} sizes="(max-width: 900px) 100vw, 50vw" alt={altFor('makeup-artist-at-work.jpg')} loading="lazy" />
           </div>
         </div>
       </section>

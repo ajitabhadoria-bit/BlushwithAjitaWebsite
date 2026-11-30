@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { img, waLink, altFor } from '../data/site.js';
+import { img, srcSet, waLink, altFor } from '../data/site.js';
 
 export const inr = (n) => '₹' + n.toLocaleString('en-IN');
 
@@ -22,7 +22,7 @@ export function WaButton({ text, children, className = 'btn btn-gold' }) {
 export function PageHero({ eyebrow, title, italic, sub, image, children, tall }) {
   return (
     <section className={`page-hero ${tall ? 'is-tall' : ''}`}>
-      {image && <img className="page-hero-bg" src={img(image)} alt={altFor(image)} fetchpriority="high" />}
+      {image && <img className="page-hero-bg" src={img(image)} srcSet={srcSet(image)} sizes="100vw" alt={altFor(image)} fetchpriority="high" />}
       <div className="page-hero-scrim" />
       <div className="wrap page-hero-inner">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
@@ -122,7 +122,7 @@ export function Gallery({ images, label = 'Bridal Look', limit, uniform }) {
       <div className={`masonry ${uniform ? 'is-uniform' : ''}`}>
         {list.map((src, i) => (
           <button key={src} className="masonry-item" onClick={() => setActive(i)} aria-label={`View ${label} #${i + 1}`}>
-            <img src={img(src)} alt={altFor(src, `${label} by BlushWithAjita`)} loading="lazy" decoding="async" />
+            <img src={img(src)} srcSet={srcSet(src)} sizes="(max-width: 760px) 50vw, 25vw" alt={altFor(src, `${label} by BlushWithAjita`)} loading="lazy" decoding="async" />
             <span className="masonry-cap">{label} #{i + 1}<small>View Details</small></span>
           </button>
         ))}
@@ -131,7 +131,7 @@ export function Gallery({ images, label = 'Bridal Look', limit, uniform }) {
         <div className="lightbox" onClick={() => setActive(null)} role="dialog" aria-modal="true">
           <button className="lb-close" aria-label="Close">×</button>
           <button className="lb-nav lb-prev" aria-label="Previous" onClick={(e) => { e.stopPropagation(); setActive((active - 1 + list.length) % list.length); }}>‹</button>
-          <img src={img(list[active])} alt={altFor(list[active], label)} onClick={(e) => e.stopPropagation()} />
+          <img src={img(list[active])} srcSet={srcSet(list[active])} sizes="90vw" alt={altFor(list[active], label)} onClick={(e) => e.stopPropagation()} />
           <button className="lb-nav lb-next" aria-label="Next" onClick={(e) => { e.stopPropagation(); setActive((active + 1) % list.length); }}>›</button>
         </div>
       )}

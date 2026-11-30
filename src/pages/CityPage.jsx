@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { img, SITE, PACKAGES, CLIENT_STORIES } from '../data/site.js';
+import { img, srcSet, SITE, PACKAGES, CLIENT_STORIES } from '../data/site.js';
 import { POSTS } from '../data/blog.js';
 import { CITIES } from '../data/cities.js';
 import { PageHero, SectionHead, PackageCard, Gallery, CtaBand, WaButton, MapEmbed, GoogleLinks, Quotes } from '../components/ui.jsx';
@@ -19,7 +19,7 @@ export default function CityPage({ city: c }) {
       <section className="section">
         <div className="wrap split">
           <div className="split-media">
-            <img src={img('about.jpg')} alt={`Ajita Bhadoria, bridal makeup artist in ${c.city}, doing a bride’s makeup`} loading="lazy" />
+            <img src={img('about.jpg')} srcSet={srcSet('about.jpg')} sizes="(max-width: 900px) 100vw, 50vw" alt={`Ajita Bhadoria, bridal makeup artist in ${c.city}, doing a bride’s makeup`} loading="lazy" />
           </div>
           <div>
             <p className="eyebrow">Your {c.city} wedding</p>
@@ -56,7 +56,7 @@ export default function CityPage({ city: c }) {
             <div className="scenes">
               {c.scenes.map((x) => (
                 <figure className="scene" key={x.src}>
-                  <img src={img(x.src)} alt={x.alt} loading="lazy" decoding="async" />
+                  <img src={img(x.src)} srcSet={srcSet(x.src)} sizes="(max-width: 760px) 100vw, 490px" alt={x.alt} loading="lazy" decoding="async" />
                   <figcaption>
                     <strong>{x.caption}</strong>
                     <small>Photo: <a href={x.source} target="_blank" rel="noopener">{x.credit}</a>, <a href={x.licenseUrl} target="_blank" rel="noopener license">{x.license}</a></small>
@@ -115,7 +115,7 @@ export default function CityPage({ city: c }) {
         </section>
       )}
 
-      <CtaBand title={`Getting married in ${c.city}?`} italic="Let’s check your date" sub={`Also available in ${other.map((o) => o.city).join(', ')}, Mussoorie, Haridwar and Delhi NCR.`}>
+      <CtaBand title={`Getting married in ${c.city}?`} italic="Let’s check your date" sub={`Also available in ${other.map((o) => o.city).join(', ')} and Delhi NCR.`}>
         <WaButton text={bookText}>Check My Date on WhatsApp</WaButton>
         {other.map((o) => <Link key={o.slug} className="btn btn-ghost" to={o.path}>Bridal makeup in {o.city}</Link>)}
       </CtaBand>

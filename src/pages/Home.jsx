@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { img, SITE, PORTFOLIO, CLIENT_STORIES, waLink } from '../data/site.js';
+import { img, srcSet, SITE, PORTFOLIO, CLIENT_STORIES, waLink } from '../data/site.js';
 import { POSTS } from '../data/blog.js';
 import { WaButton, SectionHead, Quotes, Gallery, WhatsAppForm, WhatsAppIcon, PhoneIcon } from '../components/ui.jsx';
 import { PostCard } from './Blog.jsx';
@@ -27,7 +27,7 @@ export default function Home() {
             </ul>
           </div>
           <div className="home-hero-photo">
-            <img src={img('about.jpg')} alt="Ajita Bhadoria, bridal makeup artist, doing a bride’s makeup" fetchpriority="high" />
+            <img src={img('about.jpg')} srcSet={srcSet('about.jpg')} sizes="(max-width: 900px) 100vw, 50vw" alt="Ajita Bhadoria, bridal makeup artist, doing a bride’s makeup" fetchpriority="high" />
           </div>
         </div>
       </section>
@@ -35,7 +35,7 @@ export default function Home() {
       <section className="section">
         <div className="wrap split">
           <div className="split-media">
-            <img src={img('makeup-artist-at-work.jpg')} alt="Ajita Bhadoria at work, founder of BlushWithAjita" loading="lazy" />
+            <img src={img('makeup-artist-at-work.jpg')} srcSet={srcSet('makeup-artist-at-work.jpg')} sizes="(max-width: 900px) 100vw, 50vw" alt="Ajita Bhadoria at work, founder of BlushWithAjita" loading="lazy" />
             <div className="since-badge"><strong>4+</strong><span>Years Experience</span></div>
           </div>
           <div>
