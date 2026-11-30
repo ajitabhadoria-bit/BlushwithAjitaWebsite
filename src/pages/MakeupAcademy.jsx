@@ -8,14 +8,15 @@ export default function MakeupAcademy() {
   const c = COURSES.find((x) => x.id === tab);
   return (
     <>
-      <PageHero eyebrow="Blush With Ajita" title="Makeup" italic="Academy" sub="Transform your passion into a profession with industry-leading makeup training" image="makeup-artist-at-work.jpg">
+      <PageHero eyebrow="BlushWithAjita · Since 2022" title="Makeup" italic="Academy" sub="Hands-on professional makeup training with bridal makeup artist Ajita Bhadoria. Turn your passion into a profession." image="makeup-artist-at-work.jpg">
         <Link className="btn btn-gold" to="/makeup-courses">Explore Courses</Link>
         <Link className="btn btn-ghost" to="/contact">Contact Us</Link>
       </PageHero>
 
       <section className="section">
         <div className="wrap narrow center">
-          <h2 className="h2">Empowering Women Through <em>Makeup Artistry</em></h2>
+          <p className="eyebrow">About the Academy</p>
+          <h2 className="h2">Empowering women through <em>makeup artistry</em></h2>
           <p>At BlushWithAjita Academy, we transform makeup enthusiasts into professional artists. Our comprehensive training programs combine technical skills with creative expression, business knowledge with hands-on practice, and traditional techniques with modern trends.</p>
         </div>
         <div className="wrap stats-row">
@@ -27,10 +28,10 @@ export default function MakeupAcademy() {
 
       <section className="section section-cream">
         <div className="wrap split">
-          <div className="split-media"><img src={img('academy2.jpg')} alt="Hands-on training at BlushWithAjita Academy" loading="lazy" /></div>
+          <div className="split-media"><img src={img('picture4.jpg')} alt="Ajita Bhadoria demonstrating eye makeup on a model during a makeup class" loading="lazy" /></div>
           <div>
             <p className="eyebrow">Our Teaching Philosophy</p>
-            <h2 className="h2">We believe in <em>learning by doing</em></h2>
+            <h2 className="h2">We believe in <em className="nowrap">learning by doing</em></h2>
             <p>Our hands-on, in-person training gives you real experience with:</p>
             <ul className="ticks">
               <li>Live model practice sessions</li>
@@ -45,21 +46,21 @@ export default function MakeupAcademy() {
 
       <section className="section">
         <div className="wrap">
-          <SectionHead title="Why Choose BlushWithAjita Academy?" />
-          <div className="cards-4 text-cards">
+          <SectionHead eyebrow="Why BlushWithAjita" title="Why train with us?" />
+          <div className="cards-4 text-cards center">
             {[
-              ['Personalized Training', '1:1 attention with batch sizes limited to 8 students'],
-              ['Professional Certification', 'Industry-recognized certification upon completion'],
-              ['Product Knowledge', 'Training with premium, cruelty-free products'],
-              ['Lifetime Support', 'Ongoing guidance even after course completion'],
-            ].map(([t, d]) => <div className="text-card" key={t}><h3>{t}</h3><p>{d}</p></div>)}
+              ['👩‍🏫', 'Personalized Training', '1:1 attention with batch sizes limited to 8 students'],
+              ['🎓', 'Professional Certification', 'Industry-recognized certification upon completion'],
+              ['💄', 'Product Knowledge', 'Training with premium, cruelty-free products'],
+              ['🤝', 'Lifetime Support', 'Ongoing guidance even after course completion'],
+            ].map(([i, t, d]) => <div className="text-card" key={t}><div className="feature-icon">{i}</div><h3>{t}</h3><p>{d}</p></div>)}
           </div>
         </div>
       </section>
 
       <section className="section section-cream">
         <div className="wrap">
-          <SectionHead title="Our Courses" />
+          <SectionHead eyebrow="Courses" title="Choose your course" />
           <div className="tabs" role="tablist">
             {COURSES.map((x) => (
               <button key={x.id} role="tab" aria-selected={tab === x.id} className={tab === x.id ? 'is-active' : ''} onClick={() => setTab(x.id)}>{x.tab}</button>
@@ -77,15 +78,18 @@ export default function MakeupAcademy() {
               </dl>
               <WaButton text={`Hi Ajita! I want to enroll in the ${c.name} (${inr(c.price)}).`}>Enroll Now</WaButton>
             </div>
-            <ul className="ticks ticks-2col">{[...c.learn, ...c.includes].map((i) => <li key={i}>{i}</li>)}</ul>
+            <div className="course-lists">
+              <div><h4>What you’ll learn</h4><ul className="ticks">{c.learn.map((i) => <li key={i}>{i}</li>)}</ul></div>
+              <div><h4>What’s included</h4><ul className="ticks">{c.includes.map((i) => <li key={i}>{i}</li>)}</ul></div>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap">
-          <SectionHead title="Academy Gallery" />
-          <Gallery images={ACADEMY_GALLERY} label="Academy Moment" />
+          <SectionHead eyebrow="Inside the academy" title="Academy gallery" />
+          <Gallery images={ACADEMY_GALLERY} label="Academy Moment" uniform />
           <div className="center mt"><a className="btn btn-outline" href={SITE.instagram} target="_blank" rel="noopener">View More on Instagram</a></div>
         </div>
       </section>

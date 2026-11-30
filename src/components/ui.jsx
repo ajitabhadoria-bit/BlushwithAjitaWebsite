@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { img, waLink } from '../data/site.js';
+import { img, waLink, altFor } from '../data/site.js';
 
 export const inr = (n) => '₹' + n.toLocaleString('en-IN');
 
@@ -22,7 +22,7 @@ export function WaButton({ text, children, className = 'btn btn-gold' }) {
 export function PageHero({ eyebrow, title, italic, sub, image, children, tall }) {
   return (
     <section className={`page-hero ${tall ? 'is-tall' : ''}`}>
-      {image && <img className="page-hero-bg" src={img(image)} alt="" fetchpriority="high" />}
+      {image && <img className="page-hero-bg" src={img(image)} alt={altFor(image)} fetchpriority="high" />}
       <div className="page-hero-scrim" />
       <div className="wrap page-hero-inner">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
@@ -103,7 +103,7 @@ export function Quotes({ items }) {
   );
 }
 
-export function Gallery({ images, label = 'Bridal Look', limit }) {
+export function Gallery({ images, label = 'Bridal Look', limit, uniform }) {
   const [active, setActive] = useState(null);
   const list = limit ? images.slice(0, limit) : images;
   useEffect(() => {
@@ -119,10 +119,10 @@ export function Gallery({ images, label = 'Bridal Look', limit }) {
 
   return (
     <>
-      <div className="masonry">
+      <div className={`masonry ${uniform ? 'is-uniform' : ''}`}>
         {list.map((src, i) => (
           <button key={src} className="masonry-item" onClick={() => setActive(i)} aria-label={`View ${label} #${i + 1}`}>
-            <img src={img(src)} alt={`${label} #${i + 1} by BlushWithAjita`} loading="lazy" decoding="async" />
+            <img src={img(src)} alt={altFor(src, `${label} by BlushWithAjita`)} loading="lazy" decoding="async" />
             <span className="masonry-cap">{label} #{i + 1}<small>View Details</small></span>
           </button>
         ))}
@@ -131,7 +131,7 @@ export function Gallery({ images, label = 'Bridal Look', limit }) {
         <div className="lightbox" onClick={() => setActive(null)} role="dialog" aria-modal="true">
           <button className="lb-close" aria-label="Close">×</button>
           <button className="lb-nav lb-prev" aria-label="Previous" onClick={(e) => { e.stopPropagation(); setActive((active - 1 + list.length) % list.length); }}>‹</button>
-          <img src={img(list[active])} alt={`${label} #${active + 1}`} onClick={(e) => e.stopPropagation()} />
+          <img src={img(list[active])} alt={altFor(list[active], label)} onClick={(e) => e.stopPropagation()} />
           <button className="lb-nav lb-next" aria-label="Next" onClick={(e) => { e.stopPropagation(); setActive((active + 1) % list.length); }}>›</button>
         </div>
       )}
@@ -188,5 +188,26 @@ export function PhoneIcon({ size = 18 }) {
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
     </svg>
+  );
+}
+
+// Google map of a place or service area (no API key needed). Lazy-loaded so it never slows the page.
+export function MapEmbed({ query, title, zoom = 11 }) {
+  const src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=${zoom}&output=embed`;
+  return (
+    <div className="map-embed">
+      <iframe title={title || `Map of ${query}`} src={src} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+    </div>
+  );
+}
+
+// "Find us / Review us on Google" buttons: shown only once the Google Business Profile links are set in site.js.
+export function GoogleLinks({ SITE }) {
+  if (!SITE.gbpUrl && !SITE.reviewUrl) return null;
+  return (
+    <div className="btn-row center-actions">
+      {SITE.gbpUrl && <a className="btn btn-outline" href={SITE.gbpUrl} target="_blank" rel="noopener">View us on Google</a>}
+      {SITE.reviewUrl && <a className="btn btn-gold" href={SITE.reviewUrl} target="_blank" rel="noopener">★ Review us on Google</a>}
+    </div>
   );
 }

@@ -17,7 +17,7 @@ export default function Packages() {
   const items = PACKAGES[tab].items;
   return (
     <>
-      <PageHero eyebrow="Makeup Packages" title="Makeup" italic="Packages" sub="Choose from our curated packages designed for every special occasion" image="bride-red-2.jpg" />
+      <PageHero eyebrow="Makeup Packages" title="Bridal Makeup" italic="Packages" sub="Choose from our curated packages designed for every special occasion" image="bride-red-2.jpg" />
 
       <section className="section">
         <div className="wrap">

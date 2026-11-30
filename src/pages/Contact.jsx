@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { SITE, waLink } from '../data/site.js';
-import { PageHero, WhatsAppForm, WhatsAppIcon, WaButton, PhoneIcon } from '../components/ui.jsx';
+import { Link } from 'react-router-dom';
+import { PageHero, WhatsAppForm, WhatsAppIcon, WaButton, PhoneIcon, MapEmbed, GoogleLinks } from '../components/ui.jsx';
 
 function CopyButton({ value }) {
   const [done, setDone] = useState(false);
@@ -11,10 +12,12 @@ function CopyButton({ value }) {
   );
 }
 
+const CITY_PAGES = { Rishikesh: '/bridal-makeup-artist-rishikesh', Dehradun: '/bridal-makeup-artist-dehradun' };
+
 export default function Contact() {
   const cards = [
-    { icon: <WhatsAppIcon size={22} />, title: 'WhatsApp (Fastest Response)', value: '8178936014', note: `Available ${SITE.whatsappHours}`, href: waLink() },
-    { icon: <PhoneIcon size={20} />, title: 'Phone', value: SITE.phone, note: 'Calls accepted between 11 AM – 6 PM', href: `tel:${SITE.phone}` },
+    { icon: <WhatsAppIcon size={22} />, title: 'WhatsApp (Fastest Response)', value: '8178936014', note: SITE.workingHours, href: waLink() },
+    { icon: <PhoneIcon size={20} />, title: 'Phone', value: SITE.phone, note: SITE.workingHours, href: `tel:${SITE.phone}` },
     { icon: '✉', title: 'Email', value: SITE.email, href: `mailto:${SITE.email}` },
     { icon: '◎', title: 'Instagram', value: SITE.instagramHandle, href: SITE.instagram },
     { icon: '⌖', title: 'We Work In', value: SITE.areasText, note: 'We come to your home or venue' },
@@ -22,7 +25,7 @@ export default function Contact() {
   ];
   return (
     <>
-      <PageHero eyebrow="Contact" title="Get In" italic="Touch" sub="Let’s create something beautiful together" image="bride-pink-seated.jpg">
+      <PageHero eyebrow="Contact · Get In Touch" title="Book Your Bridal" italic="Makeup Artist" sub="Let’s create something beautiful together" image="bride-pink-seated.jpg">
         <WaButton>Start Conversation</WaButton>
       </PageHero>
 
@@ -57,7 +60,9 @@ export default function Contact() {
           <p className="eyebrow">Where We Work</p>
           <h2 className="h2">We come to you</h2>
           <p>We work across <strong>{SITE.areasText}</strong>, at your home, hotel or wedding venue.</p>
-          <ul className="city-list">{SITE.areas.map((a) => <li key={a}><span>{a}</span></li>)}</ul>
+          <ul className="city-list">{SITE.areas.map((a) => <li key={a}>{CITY_PAGES[a] ? <Link to={CITY_PAGES[a]}>{a}</Link> : <span>{a}</span>}</li>)}</ul>
+          <MapEmbed query="Rishikesh, Uttarakhand" title="BlushWithAjita is based in Rishikesh, Uttarakhand" zoom={10} />
+          <GoogleLinks SITE={SITE} />
         </div>
       </section>
     </>

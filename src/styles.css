@@ -559,3 +559,30 @@ h4 { font-size: 1.05rem; }
   .selfie-stage { grid-template-columns: 1fr; }
   .quiz-options { grid-template-columns: 1fr; }
 }
+
+/* Map embed + city scenes */
+.map-embed { margin: 2rem auto 0; max-width: 900px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.map-embed iframe { display: block; width: 100%; height: 360px; border: 0; }
+.scenes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 980px; margin: 0 auto; }
+.scene { position: relative; margin: 0; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+.scene img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.scene figcaption { position: absolute; inset: auto 0 0; padding: 40px 16px 12px; color: #fff; background: linear-gradient(transparent, rgba(45,9,18,.85)); }
+.scene figcaption strong { display: block; font-family: var(--serif); font-size: 1.15rem; }
+.scene figcaption small { font-size: .68rem; opacity: .8; }
+.scene figcaption a { color: inherit; }
+@media (max-width: 760px) { .scenes { grid-template-columns: 1fr; } }
+
+/* Balanced headings: no lonely last word on a line */
+.display, .h2, h3 { text-wrap: balance; }
+.nowrap { white-space: nowrap; }
+/* Academy: two labelled course lists, even gallery grid */
+.course-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.course-lists h4 { font-size: 1.05rem; color: var(--maroon); margin: 0 0 .4rem; }
+.course-lists .ticks { margin: 0; }
+.masonry.is-uniform { columns: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.masonry.is-uniform .masonry-item { margin: 0; aspect-ratio: 4 / 5; }
+.masonry.is-uniform .masonry-item img { height: 100%; object-fit: cover; object-position: center top; }
+@media (max-width: 760px) {
+  .course-lists { grid-template-columns: 1fr; }
+  .masonry.is-uniform { grid-template-columns: 1fr 1fr; }
+}

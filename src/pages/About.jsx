@@ -5,7 +5,7 @@ import { PageHero, SectionHead, WaButton, MiniCourse, MiniPackage } from '../com
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="About" title="BlushWith" italic="Ajita" sub="Where beauty meets artistry, passion meets profession" image="bride-maroon-3.jpg">
+      <PageHero eyebrow="About BlushWithAjita" title="Ajita Bhadoria," italic="Bridal Makeup Artist" sub="Where beauty meets artistry, passion meets profession" image="bride-maroon-3.jpg">
         <Link className="btn btn-gold" to="/makeup-courses">Explore Courses</Link>
         <WaButton className="btn btn-ghost" text="Hi Ajita! I'd like to book a consultation.">Book Consultation</WaButton>
       </PageHero>

@@ -17,7 +17,7 @@ const NAV = [
 ];
 
 const QUICK_LINKS = [['/', 'Home'], ['/about', 'About Us'], ['/makeup-academy', 'Makeup Academy'], ['/makeup-courses', 'Courses'], ['/makeup-artist-consultation', 'For Makeup Artists'], ['/beauty-tools', 'Free Beauty Tools'], ['/blog', 'Blog'], ['/contact', 'Contact']];
-const SERVICES = [['/makeup-packages', 'Bridal Makeup'], ['/makeup-courses', 'Professional Courses'], ['/makeup-academy', 'Makeup Academy'], ['/online-makeup-course', 'Online Training'], ['/makeup-packages', 'Party Makeup'], ['/makeup-packages#shoots', 'Shoot & Celebrity Makeup'], ['/makeup-artist-consultation', 'Leads & Ads for Artists']];
+const SERVICES = [['/makeup-packages', 'Bridal Makeup'], ['/bridal-makeup-artist-rishikesh', 'Bridal Makeup in Rishikesh'], ['/bridal-makeup-artist-dehradun', 'Bridal Makeup in Dehradun'], ['/makeup-courses', 'Professional Courses'], ['/makeup-academy', 'Makeup Academy'], ['/online-makeup-course', 'Online Training'], ['/makeup-packages', 'Party Makeup'], ['/makeup-packages#shoots', 'Shoot & Celebrity Makeup'], ['/makeup-artist-consultation', 'Leads & Ads for Artists']];
 
 function useSeoOnNavigate() {
   const { pathname, hash } = useLocation();

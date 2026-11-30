@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { img, SITE } from '../data/site.js';
+import { img, SITE, altFor } from '../data/site.js';
 import { POSTS, formatDate, readMins } from '../data/blog.js';
 import { CtaBand, WaButton } from '../components/ui.jsx';
 import { PostCard } from './Blog.jsx';
@@ -18,10 +18,11 @@ export default function BlogPost({ post }) {
           </div>
         </header>
         <div className="wrap narrow">
-          <img className="post-cover" src={img(post.image)} alt={post.title} fetchpriority="high" />
+          <img className="post-cover" src={img(post.image)} alt={altFor(post.image, post.title)} fetchpriority="high" />
           <div className="post-body">
             {post.body.map((b, i) => {
               if (b.h) return <h2 key={i}>{b.h}</h2>;
+              if (b.links) return <ul key={i} className="ticks">{b.links.map(([to, label]) => <li key={to}><Link to={to}>{label} →</Link></li>)}</ul>;
               if (b.ul) return <ul key={i} className="ticks">{b.ul.map((li) => <li key={li}>{li}</li>)}</ul>;
               if (b.tip) return <aside key={i} className="post-tip"><strong>{post.tipLabel || 'What I learned'}</strong>{b.tip}</aside>;
               return <p key={i}>{b.p}</p>;

@@ -14,9 +14,13 @@ export const SITE = {
   // Cities we work in (not an office address)
   areas: ['Delhi', 'NCR', 'Dehradun', 'Rishikesh', 'Mussoorie', 'Haridwar'],
   areasText: 'Delhi, NCR, Dehradun, Rishikesh, Mussoorie & Haridwar',
-  whatsappHours: '10 AM – 7 PM IST, Mon–Sat',
-  callHours: '11 AM – 6 PM IST',
+  // One set of hours everywhere (site, Google Business Profile, directories).
   workingHours: 'Mon–Sun: 9:00 AM – 8:00 PM',
+  whatsappHours: 'Mon–Sun: 9:00 AM – 8:00 PM',
+  callHours: 'Mon–Sun: 9:00 AM – 8:00 PM',
+  // Paste your Google Business Profile links here; the site shows the map/review buttons once they are set.
+  gbpUrl: 'https://g.page/r/CWTKXXBKdIfoEAE',
+  reviewUrl: 'https://g.page/r/CWTKXXBKdIfoEAE/review',
   since: 2022,
 };
 
@@ -24,6 +28,69 @@ export const waLink = (text = "Hello, I'm interested in your makeup services!") 
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const img = (name) => `/images/${name}`;
+
+// Descriptive alt text for every photo (used by galleries, page heroes and blog covers).
+export const ALT = {
+  'about.jpg': 'Ajita Bhadoria applying makeup on a client in her studio',
+  'academy1.jpg': 'BlushWithAjita makeup academy studio with mirrors and makeup chairs',
+  'academy2.jpg': 'Student practising at the BlushWithAjita makeup academy classroom',
+  'academy3.jpg': 'Reception and waiting area of the BlushWithAjita makeup academy',
+  'bride-maroon-1.jpg': 'Bride in maroon lehenga with gold maang tikka and nath, HD bridal makeup',
+  'bride-maroon-2.jpg': 'Close-up of HD bridal makeup with soft glam eyes and nude lips, maroon dupatta',
+  'bride-maroon-3.jpg': 'Smiling bride in maroon lehenga with kundan jewellery and peach glam makeup',
+  'bride-maroon-full.jpg': 'Full-length bridal portrait in a maroon embroidered lehenga',
+  'bride-maroon-seated.jpg': 'Bride seated in maroon lehenga with red chooda and a floral backdrop',
+  'bride-pink-1.jpg': 'Bride in blush pink lehenga and red chooda adjusting her earring',
+  'bride-pink-seated.jpg': 'Seated bride in pink lehenga with red dupatta and soft rosy bridal makeup',
+  'bride-rani-closeup.jpg': 'Close-up of a bride in rani pink dupatta with green kundan maang tikka and bindi',
+  'bride-red-1.jpg': 'Bride in red lehenga and red chooda with a glowing bridal base and winged liner',
+  'bride-red-2.jpg': 'Bride in red lehenga holding her nath, gold maang tikka and HD bridal makeup',
+  'bride-red-3.jpg': 'Bride in red lehenga with emerald kundan necklace and soft pink lips',
+  'bride-red-4.jpg': 'Bride in red embroidered lehenga with emerald necklace and airbrush bridal makeup',
+  'bride-red-5.jpg': 'Bride in red lehenga touching her nath, glam eyes and red bridal lips',
+  'bride-red-closeup.jpg': 'Close-up of bridal makeup with a large kundan maang tikka and nath',
+  'bride-red-velvet-1.jpg': 'Bride in red velvet lehenga with emerald necklace and soft natural bridal makeup',
+  'bride-red-velvet-2.jpg': 'Bride in red lehenga with dewy skin and rosy lips looking at the camera',
+  'bride-red-velvet-3.jpg': 'Bride in red lehenga with gold and green jewellery, smiling softly',
+  'bride-rust-2.jpg': 'Bride in rust orange lehenga posing in front of gold mirrors',
+  'bride-rust-full.jpg': 'Full-length bride in rust orange lehenga with red chooda',
+  'bride1.jpg': 'Party makeup with soft pink lips, bindi and a pearl necklace',
+  'bride2.jpg': 'Bride in pink and red lehenga with kundan jewellery, eyes lowered, bridal glam',
+  'lookbook1.jpg': 'Model in a black dress with soft glam party makeup and open hair',
+  'lookbook2.jpg': 'Bride in pink lehenga with red chooda and gold jewellery',
+  'looks.jpg': 'Bride in maroon lehenga with gold choker and red lips',
+  'looks2.jpg': 'Close-up of bridal eye makeup with a gold maang tikka',
+  'lookup1.jpg': 'Bride in red lehenga with green kundan set and HD bridal makeup',
+  'lookup2.jpg': 'Engagement look in a lilac lehenga with soft makeup and open hair',
+  'lookup4.jpg': 'Bride in red lehenga and gold jewellery with shimmer eye makeup',
+  'makeup-artist-at-work.jpg': 'Ajita Bhadoria applying makeup on a model during a makeup class',
+  'picture1.jpg': 'Makeup trainer demonstrating a technique on a model during a course',
+  'picture2.jpg': 'Makeup students practising on each other at the academy',
+  'picture3.jpg': 'Model in a grey satin gown with editorial makeup',
+  'picture4.jpg': 'Makeup artist applying eye makeup on a model in a red blouse',
+  'picture5.jpg': 'Students attending a makeup class at BlushWithAjita academy',
+  'picture6.jpg': 'Student bridal makeup work: bride in pink and red lehenga',
+  'picture7.jpg': 'Full-length bride in pink lehenga and red dupatta',
+  'picture8.jpg': 'Close-up bridal look with red dupatta and green kundan set',
+  'picture9.jpg': 'Reception look in a lilac gown with a diamond necklace',
+  'picture10.jpg': 'Model in a red saree with bold makeup against a dark backdrop',
+  'picture11.jpg': 'Reception makeup with lilac gown, diamond necklace and high bun',
+  'picture12.jpg': 'Bride in peach and gold lehenga with a cream dupatta',
+  'picture13.jpg': 'Ajita Bhadoria doing a client’s base makeup',
+  'picture14.jpg': 'Party look in a blue lehenga with a wavy hairstyle',
+  'picture15.jpg': 'Reception look with high bun, lilac gown and diamond jewellery',
+  'picture16.jpg': 'Bride in red with gold jewellery and pink glam eye makeup',
+  'picture17.jpg': 'Party makeup with a green lehenga and soft curls',
+  'picture18.jpg': 'Ajita Bhadoria doing a bride’s makeup',
+  'picture19.jpg': 'Full-length bride in red lehenga with a floral backdrop',
+  'picture20.jpg': 'Bride in red lehenga with emerald necklace and soft pink makeup',
+  'picture21.jpg': 'Evening party look in a black outfit',
+  'reception-lilac-1.jpg': 'Reception look in a lilac ruffle gown with high bun and diamond necklace',
+  'reception-lilac-full.jpg': 'Full-length reception look in a lilac sequin gown',
+  'bride-ivory-lehenga.jpg': 'Smiling bride in an ivory lehenga with red dupatta, kaleere and soft natural bridal makeup by BlushWithAjita',
+  'bride-prep-purple-anarkali.jpg': 'Ajita Bhadoria prepping a bride’s skin before makeup, bride in a purple sequin anarkali',
+};
+export const altFor = (name, fallback = 'Makeup by BlushWithAjita') => ALT[name] || fallback;
 
 // Galleries: the new shoots together with every photo from the original website.
 const NEW_PHOTOS = [
@@ -34,16 +101,16 @@ const NEW_PHOTOS = [
 ];
 const ORIGINAL_LOOKS = [
   'bride1.jpg', 'bride2.jpg', 'picture13.jpg', 'picture14.jpg', 'picture15.jpg', 'picture16.jpg', 'picture17.jpg',
-  'picture18.jpg', 'picture19.jpg', 'picture20.jpg', 'picture21.jpg', 'lookbook1.jpg', 'lookbook2.jpg', 'lookup1.jpg',
-  'lookup2.jpg', 'lookup4.jpg', 'looks.jpg', 'looks2.jpg',
+  'picture18.jpg', 'picture19.jpg', 'picture20.jpg', 'picture21.jpg', 'lookbook1.jpg', 'lookbook2.jpg',
+  'lookup2.jpg', 'lookup4.jpg', 'looks.jpg',
 ];
 // Interleave so new and original photos sit side by side.
 export const PORTFOLIO = Array.from({ length: Math.max(NEW_PHOTOS.length, ORIGINAL_LOOKS.length) })
   .flatMap((_, i) => [NEW_PHOTOS[i], ORIGINAL_LOOKS[i]])
   .filter(Boolean);
-export const PACKAGE_GALLERY = ['bride-red-velvet-1.jpg', 'lookup1.jpg', 'bride-pink-seated.jpg', 'lookup2.jpg', 'bride-red-4.jpg', 'looks.jpg', 'reception-lilac-full.jpg', 'lookup4.jpg', 'bride-maroon-seated.jpg', 'lookbook1.jpg', 'bride-rust-2.jpg', 'lookbook2.jpg'];
+export const PACKAGE_GALLERY = ['bride-red-velvet-1.jpg', 'picture16.jpg', 'bride-pink-seated.jpg', 'lookup2.jpg', 'bride-red-4.jpg', 'looks.jpg', 'reception-lilac-full.jpg', 'lookup4.jpg', 'bride-maroon-seated.jpg', 'lookbook1.jpg', 'bride-rust-2.jpg', 'lookbook2.jpg'];
 export const STUDENT_GALLERY = ['picture1.jpg', 'picture2.jpg', 'picture3.jpg', 'picture4.jpg', 'picture5.jpg', 'picture6.jpg', 'picture7.jpg', 'picture8.jpg', 'picture9.jpg', 'picture10.jpg', 'picture11.jpg', 'picture12.jpg'];
-export const ACADEMY_GALLERY = ['academy1.jpg', 'academy2.jpg', 'academy3.jpg', 'makeup-artist-at-work.jpg'];
+export const ACADEMY_GALLERY = ['makeup-artist-at-work.jpg', 'academy1.jpg', 'picture1.jpg', 'picture2.jpg', 'picture13.jpg', 'about.jpg', 'picture5.jpg', 'picture18.jpg'];
 
 // ---------- Courses ----------
 export const COURSES = [
@@ -198,18 +265,18 @@ export const CLIENT_STORIES = [
     name: 'Kavya Singh', role: 'Client, Noida',
   },
   {
-    quote: 'I completed the Professional Makeup Course at BlushWithAjita Academy and it completely changed my life! I’m now earning ₹60,000+ per month as a makeup artist in Gurgaon. The hands-on training and business guidance were invaluable. Best decision ever!',
+    quote: 'I completed the Professional Makeup Course at BlushWithAjita Academy and it completely changed my life! I now work as a makeup artist in Gurgaon. The hands-on training and business guidance were invaluable. Best decision ever!',
     name: 'Sneha Agarwal', role: 'Makeup Artist Graduate',
   },
 ];
 
 export const SUCCESS_STORIES = [
   {
-    quote: 'After completing the 6-week course, I started earning ₹50,000+ per month. The HD makeup techniques I learned are in high demand for weddings. Ajita ma’am’s teaching style is so practical: we practiced on 20+ models during the course!',
+    quote: 'After completing the 6-week course, I started taking my own bridal bookings. The HD makeup techniques I learned are in high demand for weddings. Ajita ma’am’s teaching style is so practical: we practiced on 20+ models during the course!',
     name: 'Pooja Verma', role: 'Professional Makeup Artist',
   },
   {
-    quote: 'The Makeup & Hair Styling combo course was the best investment I made. I now run my own salon in Gurgaon with 4 staff members. The business guidance and marketing tips helped me grow from zero to ₹2 lakh monthly revenue in just 8 months!',
+    quote: 'The Makeup & Hair Styling combo course was the best investment I made. I now run my own salon in Gurgaon with 4 staff members. The business guidance and marketing tips helped me grow it from zero in just 8 months!',
     name: 'Simran Kaur', role: 'Salon Owner & MUA',
   },
   {
@@ -226,11 +293,5 @@ export const ONLINE = {
     'Online Intensive Bridal Makeup Course I & II',
     'Online Intensive Bridal Makeup Course II',
   ],
-  kit: {
-    name: 'MDM PRO 29 Brush Kit',
-    text: 'The MDM Brush Kit has 29 brushes specially designed for professional makeup artistry. These brushes include everything from powder brushes to detailed lip brushes.',
-    mrp: 23000,
-    price: 17000,
-  },
   why: ['Tips and tricks for flawless makeup', 'Professional product recommendations', 'Detailed demonstration of makeup steps', 'Lifetime access to recorded classes', 'Hands-on practice guidance'],
 };

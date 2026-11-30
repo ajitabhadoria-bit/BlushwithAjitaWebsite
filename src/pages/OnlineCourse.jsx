@@ -1,5 +1,5 @@
-import { img, ONLINE } from '../data/site.js';
-import { PageHero, SectionHead, WaButton, inr } from '../components/ui.jsx';
+import { img, altFor, ONLINE } from '../data/site.js';
+import { PageHero, SectionHead, WaButton } from '../components/ui.jsx';
 
 export default function OnlineCourse() {
   return (
@@ -22,14 +22,8 @@ export default function OnlineCourse() {
               ))}
             </ul>
           </div>
-          <div className="kit-card">
-            <img src={img('looks2.jpg')} alt="Makeup look by BlushWithAjita" loading="lazy" />
-            <div>
-              <h3>{ONLINE.kit.name}</h3>
-              <p className="muted">{ONLINE.kit.text}</p>
-              <p className="kit-price"><s>{inr(ONLINE.kit.mrp)}</s> <strong>{inr(ONLINE.kit.price)}</strong></p>
-              <WaButton text={`Hi Ajita! I want to buy the ${ONLINE.kit.name} (${inr(ONLINE.kit.price)}).`}>Buy {ONLINE.kit.name}</WaButton>
-            </div>
+          <div className="split-media">
+            <img src={img('makeup-artist-at-work.jpg')} alt={altFor('makeup-artist-at-work.jpg')} loading="lazy" />
           </div>
         </div>
       </section>

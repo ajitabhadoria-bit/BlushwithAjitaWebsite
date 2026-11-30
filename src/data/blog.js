@@ -138,6 +138,6 @@ export const formatDate = (d) => {
 };
 
 export const readMins = (post) => {
-  const words = post.body.map((b) => b.p || b.h || b.tip || (b.ul || []).join(' ')).join(' ').split(/\s+/).length;
+  const words = post.body.map((b) => b.p || b.h || b.tip || (b.ul || (b.links || []).map((l) => l[1])).join(' ')).join(' ').split(/\s+/).length;
   return Math.max(2, Math.round(words / 200));
 };

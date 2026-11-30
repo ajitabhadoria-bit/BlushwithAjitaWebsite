@@ -12,7 +12,7 @@ export const TOOLS = [
     name: 'Skin Type Quiz',
     short: 'Dry, oily, combination, normal or sensitive? Find out in 5 questions.',
     heroImage: 'bride-red-closeup.jpg',
-    metaTitle: 'Free Skin Type Quiz – Find Your Skin Type & Makeup Tips | BlushWithAjita',
+    metaTitle: 'Free Skin Type Quiz & Makeup Tips | BlushWithAjita',
     metaDescription: 'Take our free 5-question skin type quiz to find out if your skin is dry, oily, combination, normal or sensitive, with makeup prep and foundation tips from a bridal makeup artist.',
     intro: 'Knowing your skin type is the first step to makeup that looks fresh all day. Answer five quick questions about how your skin behaves and get personalised prep and base tips.',
     questions: [
@@ -106,7 +106,7 @@ export const TOOLS = [
     short: 'Warm, cool or neutral? Answer 4 questions or scan a selfie to find your best shades.',
     heroImage: 'bride-maroon-2.jpg',
     photo: true,
-    metaTitle: 'Free Undertone Finder – Warm, Cool or Neutral? Selfie Scan | BlushWithAjita',
+    metaTitle: 'Undertone Finder: Warm, Cool or Neutral? | BlushWithAjita',
     metaDescription: 'Find your skin undertone (warm, cool or neutral) with 4 quick questions and an optional private selfie scan. Get the best lipstick, blush, outfit and jewellery shades for you.',
     intro: 'Your undertone is the subtle colour under your skin. It decides which lipsticks, blushes, lehenga colours and jewellery make you glow. Answer four quick questions, and for extra accuracy add a selfie scan.',
     questions: [
@@ -173,7 +173,7 @@ export const TOOLS = [
     name: 'Face Shape Finder',
     short: 'Find your face shape, plus the contouring, brows, hairstyles and earrings that flatter it.',
     heroImage: 'bride-pink-1.jpg',
-    metaTitle: 'Free Face Shape Finder – Contour, Hairstyle & Jewellery Tips | BlushWithAjita',
+    metaTitle: 'Face Shape Finder & Contour Tips | BlushWithAjita',
     metaDescription: 'Find your face shape (oval, round, square, heart, long or diamond) with 4 easy questions, and get contouring, brow, bridal hairstyle and earring tips that flatter you.',
     intro: 'Pull your hair back, stand in front of a mirror and answer four questions. You’ll get your face shape plus makeup and styling tips made for it.',
     questions: [
@@ -266,7 +266,7 @@ export const TOOLS = [
     name: 'Lip Shade Finder',
     short: 'Find the lipstick family that suits your undertone, skin and occasion.',
     heroImage: 'bride-maroon-1.jpg',
-    metaTitle: 'Free Lip Shade Finder – Best Lipstick Colour for You | BlushWithAjita',
+    metaTitle: 'Lip Shade Finder: Best Lipstick for You | BlushWithAjita',
     metaDescription: 'Find the best lipstick shades for your skin tone, undertone and occasion, from bridal reds to everyday nudes, with application tips from a makeup artist.',
     intro: 'The right lipstick can change your whole look. Tell us about your skin and your occasion, and we’ll suggest the lip shades that suit you best.',
     questions: [
@@ -317,7 +317,7 @@ export const TOOLS = [
     name: 'Bridal Hairstyle Finder',
     short: 'Bun, braid, waves or half-up? Find the bridal hairstyle that suits your hair and dupatta.',
     heroImage: 'bride-rust-2.jpg',
-    metaTitle: 'Free Bridal Hairstyle Finder – Bun, Braid or Open Hair? | BlushWithAjita',
+    metaTitle: 'Bridal Hairstyle Finder Quiz | BlushWithAjita',
     metaDescription: 'Find your perfect bridal hairstyle based on your hair length, texture, dupatta and wedding vibe, plus a simple pre-wedding hair care plan.',
     intro: 'Your hairstyle has to work with your hair, your dupatta and the mood of your wedding. Answer five quick questions to find the bridal hairstyle that suits you.',
     questions: [
@@ -369,7 +369,7 @@ export const TOOLS = [
     name: 'Bridal Look Finder',
     short: 'Classic royal, soft glam, dewy minimal or bold glam? Find your bridal makeup style.',
     heroImage: 'bride-red-velvet-2.jpg',
-    metaTitle: 'Bridal Look Finder Quiz – Which Bridal Makeup Style Suits You? | BlushWithAjita',
+    metaTitle: 'Bridal Look Finder Quiz | BlushWithAjita',
     metaDescription: 'Take the free bridal look finder quiz to discover your bridal makeup style (classic royal, soft glam, dewy minimal or bold glam) and the package that suits it.',
     intro: 'Not sure what kind of bridal makeup you want? Answer four fun questions and discover your bridal makeup style, plus the package that suits it.',
     questions: [

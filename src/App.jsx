@@ -13,6 +13,8 @@ import NotFound from './pages/NotFound.jsx';
 import ArtistConsultation from './pages/ArtistConsultation.jsx';
 import BeautyTools from './pages/BeautyTools.jsx';
 import ToolPage from './pages/ToolPage.jsx';
+import CityPage from './pages/CityPage.jsx';
+import { CITIES } from './data/cities.js';
 import { TOOLS, toolPath } from './data/tools.js';
 import { POSTS, blogPath } from './data/blog.js';
 
@@ -29,6 +31,9 @@ export default function App() {
         <Route path="/makeup-packages" element={<Packages />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/makeup-artist-consultation" element={<ArtistConsultation />} />
+        {CITIES.map((c) => (
+          <Route key={c.slug} path={c.path} element={<CityPage city={c} />} />
+        ))}
         <Route path="/beauty-tools" element={<BeautyTools />} />
         {TOOLS.map((t) => (
           <Route key={t.slug} path={toolPath(t.slug)} element={<ToolPage tool={t} />} />

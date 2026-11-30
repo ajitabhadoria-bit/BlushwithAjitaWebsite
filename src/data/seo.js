@@ -1,6 +1,7 @@
 import { SITE, PACKAGES, COURSES } from './site.js';
 import { POSTS, blogPath } from './blog.js';
 import { TOOLS, toolPath } from './tools.js';
+import { CITIES } from './cities.js';
 
 // Service area only: no office address is published.
 const AREAS = ['Delhi', 'Delhi NCR', 'Noida', 'Gurgaon', 'Dehradun', 'Rishikesh', 'Mussoorie', 'Haridwar'];
@@ -16,12 +17,31 @@ const business = () => ({
   telephone: SITE.phone,
   email: SITE.email,
   image: `${SITE.url}/images/bride-maroon-full.jpg`,
-  logo: `${SITE.url}/favicon.svg`,
+  logo: `${SITE.url}/logo.png`,
   priceRange: '₹2,500 – ₹30,000',
   founder: { '@type': 'Person', name: SITE.owner, jobTitle: 'Makeup Artist' },
+  // Service-area business based in Rishikesh: no street address is published.
+  address: { '@type': 'PostalAddress', addressLocality: 'Rishikesh', addressRegion: 'Uttarakhand', addressCountry: 'IN' },
   areaServed: AREAS.map((name) => ({ '@type': 'City', name })),
-  sameAs: [SITE.instagram],
-  openingHours: 'Mo-Su 09:00-20:00',
+  sameAs: [SITE.instagram, SITE.gbpUrl].filter(Boolean),
+  ...(SITE.gbpUrl ? { hasMap: SITE.gbpUrl } : {}),
+  openingHoursSpecification: [{
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '09:00',
+    closes: '20:00',
+  }],
+  knowsAbout: ['Bridal makeup', 'HD makeup', 'Airbrush makeup', 'Engagement makeup', 'Party makeup', 'Hairstyling', 'Makeup training'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Makeup services',
+    itemListElement: Object.values(PACKAGES).flatMap((g) => g.items).map((p) => ({
+      '@type': 'Offer',
+      price: p.price,
+      priceCurrency: 'INR',
+      itemOffered: { '@type': 'Service', name: p.name, description: p.tagline },
+    })),
+  },
 });
 
 const breadcrumb = (items) => ({
@@ -60,21 +80,21 @@ const baseRoutes = [
   },
   {
     path: '/about',
-    title: 'About BlushWithAjita – Ajita Bhadoria, Bridal Makeup Artist',
+    title: 'About Ajita Bhadoria – Bridal Makeup Artist | BlushWithAjita',
     description: 'Founded by Ajita Bhadoria, a certified professional makeup artist. Luxury bridal makeup and a certified makeup academy, working across Delhi, NCR, Dehradun, Rishikesh, Mussoorie and Haridwar.',
     image: 'bride-maroon-3.jpg',
     schema: [business(), breadcrumb([['Home', '/'], ['About', '/about']])],
   },
   {
     path: '/makeup-academy',
-    title: 'BlushWithAjita Makeup Academy | Professional Makeup Training',
+    title: 'Makeup Academy – Professional Makeup Training | BlushWithAjita',
     description: 'Transform your passion into a profession at BlushWithAjita Makeup Academy. Small batches, live model practice, certification and lifetime career support.',
     image: 'makeup-artist-at-work.jpg',
     schema: [breadcrumb([['Home', '/'], ['Makeup Academy', '/makeup-academy']])],
   },
   {
     path: '/makeup-courses',
-    title: 'Professional Makeup Courses | Delhi NCR, Dehradun & Rishikesh | BlushWithAjita',
+    title: 'Professional Makeup Courses & Certification | BlushWithAjita',
     description: 'Makeup Course ₹21,000, Makeup & Hairstyling ₹30,000, Self Grooming ₹5,000 and Hair Styling ₹10,000. Certified, hands-on training. Book a free demo on WhatsApp.',
     image: 'bride-red-velvet-2.jpg',
     schema: [...courses(), breadcrumb([['Home', '/'], ['Makeup Courses', '/makeup-courses']])],
@@ -82,27 +102,27 @@ const baseRoutes = [
   {
     path: '/online-makeup-course',
     title: 'Online Makeup Courses | Learn Makeup from Home | BlushWithAjita',
-    description: 'Online self makeup and intensive bridal makeup courses by BlushWithAjita, with lifetime access to recorded classes, plus the MDM PRO 29 brush kit.',
+    description: 'Online self makeup and intensive bridal makeup courses by BlushWithAjita, with lifetime access to recorded classes and professional guidance.',
     image: 'bride-pink-1.jpg',
     schema: [breadcrumb([['Home', '/'], ['Online Makeup Course', '/online-makeup-course']])],
   },
   {
     path: '/makeup-packages',
-    title: 'Bridal Makeup Packages, Shoot & Celebrity Makeup | Delhi NCR, Dehradun, Rishikesh | BlushWithAjita',
+    title: 'Bridal Makeup Packages & Prices | BlushWithAjita',
     description: 'Bridal makeup from ₹15,000 (HD ₹18,000, airbrush ₹21,000), engagement from ₹9,000 and party makeup from ₹2,500. Also music video, ad and celebrity makeup. Home and venue service across Delhi, NCR, Dehradun, Rishikesh, Mussoorie and Haridwar.',
     image: 'bride-red-2.jpg',
     schema: [offers(), breadcrumb([['Home', '/'], ['Makeup Packages', '/makeup-packages']])],
   },
   {
     path: '/contact',
-    title: 'Contact BlushWithAjita | Bridal Makeup Artist | WhatsApp +91 81789 36014',
+    title: 'Contact BlushWithAjita – Book a Bridal Makeup Artist',
     description: 'Get in touch with BlushWithAjita for bridal makeup bookings and makeup courses across Delhi, NCR, Dehradun, Rishikesh, Mussoorie and Haridwar. WhatsApp +91 81789 36014.',
     image: 'bride-pink-seated.jpg',
     schema: [business(), breadcrumb([['Home', '/'], ['Contact', '/contact']])],
   },
   {
     path: '/makeup-artist-consultation',
-    title: 'Leads & Ads for Makeup Artists | Business Consultation | BlushWithAjita',
+    title: 'Leads & Ads for Makeup Artists | BlushWithAjita',
     description: 'For budding makeup artists: genuine client leads, Instagram & Facebook ads and one-on-one business consultation from bridal makeup artist Ajita Bhadoria. Book on WhatsApp.',
     keywords: 'leads for makeup artists, makeup artist marketing, instagram ads for makeup artist, makeup artist business consultation, how to get bridal clients',
     image: 'makeup-artist-at-work.jpg',
@@ -120,12 +140,39 @@ const baseRoutes = [
   },
   {
     path: '/blog',
-    title: 'Blog – Bridal Makeup Stories, Pre-Wedding Shoot & Destination Wedding Guides | BlushWithAjita',
+    title: 'Bridal Makeup Blog – Stories & Wedding Guides | BlushWithAjita',
     description: 'Pre-wedding shoot locations in Rishikesh, Dehradun, Mussoorie and Delhi NCR, destination wedding guides and real makeup stories from bridal mornings.',
     image: 'bride-red-1.jpg',
     schema: [breadcrumb([['Home', '/'], ['Blog', '/blog']])],
   },
 ];
+
+const cityRoutes = CITIES.map((c) => ({
+  path: c.path,
+  title: c.title,
+  description: c.description,
+  image: c.hero,
+  keywords: `bridal makeup artist ${c.city}, makeup artist in ${c.city}, best makeup artist ${c.city}, HD bridal makeup ${c.city}, airbrush makeup ${c.city}, bridal makeup price ${c.city}`,
+  schema: [
+    business(),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: `Bridal Makeup Artist in ${c.city}`,
+      serviceType: 'Bridal makeup',
+      url: SITE.url + c.path,
+      provider: { '@id': `${SITE.url}/#business` },
+      areaServed: [{ '@type': 'City', name: c.city }, ...c.areas.map((name) => ({ '@type': 'Place', name: `${name}, ${c.city}` }))],
+      offers: PACKAGES.Bridal.items.map((p) => ({ '@type': 'Offer', name: p.name, price: p.price, priceCurrency: 'INR' })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: c.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+    breadcrumb([['Home', '/'], [`Bridal Makeup Artist in ${c.city}`, c.path]]),
+  ],
+}));
 
 const blogRoutes = POSTS.map((p) => ({
   path: blogPath(p.slug),
@@ -143,7 +190,7 @@ const blogRoutes = POSTS.map((p) => ({
       datePublished: p.date,
       dateModified: p.date,
       author: { '@type': 'Person', name: SITE.owner },
-      publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}/favicon.svg` } },
+      publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}/logo.png` } },
       mainEntityOfPage: SITE.url + blogPath(p.slug),
       keywords: p.tags.join(', '),
     },
@@ -154,7 +201,7 @@ const blogRoutes = POSTS.map((p) => ({
 const toolRoutes = [
   {
     path: '/beauty-tools',
-    title: 'Free Beauty Tools – Skin Type, Undertone, Face Shape & Lip Quizzes | BlushWithAjita',
+    title: 'Free Beauty Tools & Makeup Quizzes | BlushWithAjita',
     description: 'Free beauty quizzes from a bridal makeup artist: find your skin type, undertone (with a private selfie scan), face shape, best lip shade, bridal hairstyle and bridal look.',
     image: 'bride-rani-closeup.jpg',
     schema: [
@@ -189,7 +236,7 @@ const toolRoutes = [
   })),
 ];
 
-export const ROUTES = [...baseRoutes, ...toolRoutes, ...blogRoutes];
+export const ROUTES = [...baseRoutes, ...cityRoutes, ...toolRoutes, ...blogRoutes];
 
 export const NOT_FOUND = { path: '/404', title: 'Page not found | BlushWithAjita', description: 'This page does not exist.', noindex: true, schema: [] };
 
