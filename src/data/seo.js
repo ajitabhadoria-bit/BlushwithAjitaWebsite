@@ -248,7 +248,9 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 export function headHtml(path) {
   const r = routeMeta(path);
   const canonical = SITE.url + (r.path === '/' ? '/' : r.path);
-  const image = `${SITE.url}/images/${r.image || 'bride-maroon-full.jpg'}`;
+  // Link preview (WhatsApp, Facebook, Instagram): Ajita doing makeup, 1200x630, on every page.
+  const image = `${SITE.url}/share-ajita.jpg`;
+  const imageAlt = 'Ajita Bhadoria of BlushWithAjita doing a client’s eye makeup';
   return [
     `<title>${esc(r.title)}</title>`,
     `<meta name="description" content="${esc(r.description)}" />`,
@@ -262,10 +264,16 @@ export function headHtml(path) {
     `<meta property="og:description" content="${esc(r.description)}" />`,
     `<meta property="og:url" content="${canonical}" />`,
     `<meta property="og:image" content="${image}" />`,
+    `<meta property="og:image:secure_url" content="${image}" />`,
+    `<meta property="og:image:type" content="image/jpeg" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${esc(imageAlt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(r.title)}" />`,
     `<meta name="twitter:description" content="${esc(r.description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
+    `<meta name="twitter:image:alt" content="${esc(imageAlt)}" />`,
     ...(r.schema || []).map((s) => `<script type="application/ld+json">${JSON.stringify(s).replace(/</g, '\\u003c')}</script>`),
   ].filter(Boolean).join('\n    ');
 }
