@@ -12,7 +12,6 @@ export default function Home() {
       <section className="home-hero">
         <div className="wrap home-hero-grid">
           <div className="home-hero-text">
-            <p className="eyebrow">Delhi · NCR · Dehradun · Rishikesh</p>
             <h1 className="display">Bridal Makeup Artist<br /><em>in the Mountains</em></h1>
             <p className="lead">Hi, I’m Ajita. I create soft, long-lasting bridal looks for weddings by the Ganga and in the hills, and I train new artists to become pros and start a magical career.</p>
             <div className="hero-actions">
