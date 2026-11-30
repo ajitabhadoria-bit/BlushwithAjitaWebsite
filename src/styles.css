@@ -589,3 +589,6 @@ h4 { font-size: 1.05rem; }
 
 /* A single scenery photo sits centred instead of leaving an empty column */
 .scenes:has(> .scene:only-child) { grid-template-columns: 1fr; max-width: 680px; }
+
+/* Price commas: the Bodoni comma is a hairline, so draw it in bold Jost */
+.price-comma { font-family: var(--sans); font-weight: 600; font-size: 1.3em; line-height: 0; margin: 0 .08em 0 .03em; }

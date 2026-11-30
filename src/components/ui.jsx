@@ -11,6 +11,9 @@ export const inr = (n) => {
   return `₹${rest},${last3}`;
 };
 
+// Price for display: same text, but each comma is drawn in the bold sans font so it is easy to see.
+export const Price = ({ n }) => <>{inr(n).split(',').flatMap((part, i) => (i ? [<span key={i} className="price-comma">,</span>, part] : [part]))}</>;
+
 export function WhatsAppIcon({ size = 18 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -60,7 +63,7 @@ export function PackageCard({ p }) {
       <div className="pkg-icon" aria-hidden="true">{p.icon}</div>
       <h3>{p.name}</h3>
       <p className="pkg-note">{p.tagline}</p>
-      <div className="pkg-price">{inr(p.price)}</div>
+      <div className="pkg-price"><Price n={p.price} /></div>
       <p className="pkg-hours">Duration: {p.hours}</p>
       <p className="pkg-label">What’s included:</p>
       <ul className="ticks">{p.items.map((i) => <li key={i}>{i}</li>)}</ul>
@@ -77,7 +80,7 @@ export function MiniPackage({ p }) {
   return (
     <div className={`mini-card ${p.popular ? 'is-popular' : ''}`}>
       <h4>{p.short}</h4>
-      <div className="mini-price">{inr(p.price)}</div>
+      <div className="mini-price"><Price n={p.price} /></div>
       <ul>{p.summary.map((s) => <li key={s}>{s}</li>)}</ul>
       <WaButton className="btn btn-outline btn-sm" text={`Hi Ajita! I'd like to book ${p.name} (${inr(p.price)}).`}>Book Now</WaButton>
     </div>
@@ -89,7 +92,7 @@ export function MiniCourse({ c }) {
   return (
     <div className="mini-card">
       <h4>{c.name}</h4>
-      <div className="mini-price">{inr(c.price)}</div>
+      <div className="mini-price"><Price n={c.price} /></div>
       <p className="mini-sub">{c.short}</p>
       <ul>{c.highlights.map((s) => <li key={s}>{s}</li>)}</ul>
       <WaButton className="btn btn-outline btn-sm" text={`Hi Ajita! I want to enroll in the ${c.name} (${inr(c.price)}).`}>Enroll Now</WaButton>

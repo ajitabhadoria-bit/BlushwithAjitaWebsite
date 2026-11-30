@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { img, srcSet, SITE, COURSES, ACADEMY_GALLERY } from '../data/site.js';
-import { PageHero, SectionHead, WaButton, Gallery, CtaBand, inr } from '../components/ui.jsx';
+import { PageHero, SectionHead, WaButton, Gallery, CtaBand, inr, Price } from '../components/ui.jsx';
 
 export default function MakeupAcademy() {
   const [tab, setTab] = useState(COURSES[0].id);
@@ -71,7 +71,7 @@ export default function MakeupAcademy() {
               <h3>{c.name}</h3>
               <dl>
                 <dt>Duration</dt><dd>{c.duration}</dd>
-                <dt>Price</dt><dd>{inr(c.price)}</dd>
+                <dt>Price</dt><dd><Price n={c.price} /></dd>
                 <dt>Mode</dt><dd>{c.mode}</dd>
                 <dt>Level</dt><dd>{c.level}</dd>
                 <dt>Certification</dt><dd>{c.cert}</dd>

@@ -1,5 +1,5 @@
 import { COURSES, SUCCESS_STORIES, STUDENT_GALLERY } from '../data/site.js';
-import { PageHero, SectionHead, WaButton, Quotes, Gallery, CtaBand, inr } from '../components/ui.jsx';
+import { PageHero, SectionHead, WaButton, Quotes, Gallery, CtaBand, inr, Price } from '../components/ui.jsx';
 
 export default function MakeupCourses() {
   return (
@@ -20,7 +20,7 @@ export default function MakeupCourses() {
                     <p className="muted">{c.blurb}</p>
                   </div>
                   <div className="course-price">
-                    <strong>{inr(c.price)}</strong>
+                    <strong><Price n={c.price} /></strong>
                     <span>★ {c.rating} rating</span>
                   </div>
                 </header>
