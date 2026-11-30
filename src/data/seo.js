@@ -23,7 +23,7 @@ const business = () => ({
   // Service-area business based in Rishikesh: no street address is published.
   address: { '@type': 'PostalAddress', addressLocality: 'Rishikesh', addressRegion: 'Uttarakhand', addressCountry: 'IN' },
   areaServed: AREAS.map((name) => ({ '@type': 'City', name })),
-  sameAs: [SITE.instagram, SITE.gbpUrl].filter(Boolean),
+  sameAs: [SITE.instagram, SITE.facebook, SITE.gbpUrl].filter(Boolean),
   ...(SITE.gbpUrl ? { hasMap: SITE.gbpUrl } : {}),
   openingHoursSpecification: [{
     '@type': 'OpeningHoursSpecification',

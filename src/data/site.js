@@ -11,6 +11,7 @@ export const SITE = {
   email: 'blushwithajita@gmail.com',
   instagram: 'https://www.instagram.com/blushwithajita',
   instagramHandle: '@BlushWithAjita',
+  facebook: 'https://www.facebook.com/profile.php?id=61557576621808',
   // Cities we work in (not an office address)
   areas: ['Delhi', 'NCR', 'Dehradun', 'Rishikesh', 'Mussoorie', 'Haridwar'],
   areasText: 'Delhi, NCR, Dehradun, Rishikesh, Mussoorie & Haridwar',

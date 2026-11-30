@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { SITE, waLink } from '../data/site.js';
 import { routeMeta } from '../data/seo.js';
-import { WhatsAppIcon, PhoneIcon } from './ui.jsx';
+import { WhatsAppIcon, PhoneIcon, InstagramIcon, FacebookIcon, GoogleIcon } from './ui.jsx';
 
 const NAV = [
   ['/', 'Home'],
@@ -97,6 +97,12 @@ export default function Layout() {
             <div className="brand brand-lg"><span className="brand-mark">Blush</span><em>with</em><span className="brand-mark">Ajita</span></div>
             <p className="muted">Transforming beauty dreams into reality with professional makeup artistry and world-class training programs.</p>
             <a className="btn btn-gold" href={`tel:${SITE.phone}`}><PhoneIcon /> Call us now!</a>
+            <ul className="social-row" aria-label="BlushWithAjita on social media">
+              <li><a href={SITE.instagram} target="_blank" rel="noopener me" aria-label="Instagram"><InstagramIcon /></a></li>
+              <li><a href={SITE.facebook} target="_blank" rel="noopener me" aria-label="Facebook"><FacebookIcon /></a></li>
+              <li><a href={SITE.gbpUrl} target="_blank" rel="noopener" aria-label="Google Business Profile"><GoogleIcon /></a></li>
+            </ul>
+            <a className="foot-reviews" href={SITE.reviewUrl} target="_blank" rel="noopener">★★★★★ Read our Google reviews</a>
           </div>
           <div>
             <h4>Quick Links</h4>
