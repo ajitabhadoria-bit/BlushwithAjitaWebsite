@@ -4,8 +4,7 @@ import { POSTS } from '../data/blog.js';
 import { WaButton, SectionHead, Quotes, Gallery, WhatsAppForm, WhatsAppIcon, PhoneIcon } from '../components/ui.jsx';
 import { PostCard } from './Blog.jsx';
 import Quiz from '../components/Quiz.jsx';
-import { ToolCards } from './BeautyTools.jsx';
-import { TOOLS, toolBySlug } from '../data/tools.js';
+import { toolBySlug } from '../data/tools.js';
 
 export default function Home() {
   return (
@@ -77,9 +76,13 @@ export default function Home() {
           <div className="home-quiz">
             <Quiz tool={toolBySlug('skin-type-quiz')} compact />
           </div>
-          <h3 className="sub-head center">Discover more about your undertone, face, lips, hair &amp; bridal look</h3>
-          <ToolCards tools={TOOLS.filter((t) => t.slug !== 'skin-type-quiz')} />
-          <div className="center mt"><Link className="btn btn-outline" to="/beauty-tools">All free beauty tools</Link></div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <SectionHead eyebrow="Portfolio Gallery" title="Our makeup transformations" sub="Explore our stunning collection of makeup transformations showcasing diverse styles, from elegant bridal looks to contemporary glam." />
+          <Gallery images={PORTFOLIO} />
         </div>
       </section>
 
@@ -111,13 +114,6 @@ export default function Home() {
             <p className="muted">Available for music video, fashion, ad and content shoots, and celebrity and event makeup, on set and camera-ready.</p>
           </div>
           <Link className="btn btn-gold" to="/makeup-packages#shoots">Shoot Makeup</Link>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <SectionHead eyebrow="Portfolio Gallery" title="Our makeup transformations" sub="Explore our stunning collection of makeup transformations showcasing diverse styles, from elegant bridal looks to contemporary glam." />
-          <Gallery images={PORTFOLIO} />
         </div>
       </section>
 
