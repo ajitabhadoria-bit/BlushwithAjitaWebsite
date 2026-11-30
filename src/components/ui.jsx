@@ -1,7 +1,15 @@
 import { useEffect, useState } from 'react';
 import { img, srcSet, waLink, altFor } from '../data/site.js';
 
-export const inr = (n) => '₹' + n.toLocaleString('en-IN');
+// Indian number format (₹2,500 · ₹21,000 · ₹1,50,000) written by hand, so every phone shows
+// commas. toLocaleString depends on the device and some in-app browsers print "21.000".
+export const inr = (n) => {
+  const s = String(Math.round(n));
+  if (s.length <= 3) return '₹' + s;
+  const last3 = s.slice(-3);
+  const rest = s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+  return `₹${rest},${last3}`;
+};
 
 export function WhatsAppIcon({ size = 18 }) {
   return (
